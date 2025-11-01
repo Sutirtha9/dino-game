@@ -1,0 +1,247 @@
+@import url('https://fonts.googleapis.com/css2?family=Bitcount+Grid+Single:wght@100..900&family=Press+Start+2P&display=swap');
+:root
+{
+    font-size: 1vw
+}
+*
+{
+    margin: 0;
+    padding: 0;
+}
+body
+{
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    width: 100vw;
+    background: linear-gradient(45deg, #ff4848, #0066ff);
+    justify-content: center;
+    align-items: center;
+    background-repeat: no-repeat;
+    overflow: hidden;
+}
+div.main
+{
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    /*background-color: #458fff36;*/
+    border-radius: 2rem;
+    padding: 5rem;
+}
+div.gameFrame
+{
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: 75rem;
+    height: 25rem;
+    justify-content: end;
+    overflow: hidden;
+    visibility: hidden;
+}
+div.gameOver
+{
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    padding: 1rem;
+    background: none;
+    justify-content: center;
+    align-items: center;
+    visibility: hidden;
+    bottom: 12rem;
+}
+.gameOver.show
+{
+    visibility: visible;
+    animation: gameOverSlide 2s;
+}
+.gameOver h1
+{
+    position: relative;
+    font-size: 4rem;
+    font-family: "Press Start 2P", system-ui;
+}
+.gameOver button#restart
+{
+    padding: 1rem;
+    margin-top: 4rem;
+    background: none;
+    border: none;
+}
+div.homeScr
+{
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    width: 50rem;
+    height: 25rem;
+    padding: 1rem;
+    background: none;
+    justify-content: center;
+    align-items: center;
+    background: #4891ff28;
+    visibility: visible;
+    border: none;
+    border-radius: 3rem;
+    bottom: 12rem;
+}
+.homeScr h1
+{
+    position: relative;
+    display: flex;
+    flex-direction: row;
+    font-size: 2.25rem;
+    font-family: "Press Start 2P", system-ui;
+}
+.homeScr h1 p
+{
+    padding-left: 2rem;
+    animation: colorChange 4s infinite;
+}
+.homeScr .icons
+{
+    position: relative;
+    margin-top: 3rem;
+}
+.homeScr .icons ion-icon
+{
+    height: 5rem;
+    width: 5rem;
+    padding: 2rem;
+    transition: all 0.2s;
+}
+.homeScr .icons ion-icon:hover
+{
+    cursor: pointer;
+    height: 6rem;
+    width: 6rem;
+}
+button#restart ion-icon
+{
+    height: 5rem;
+    width: 5rem;
+    transition: all 0.3s;
+}
+button#restart ion-icon:hover
+{
+    cursor: pointer;
+    transform: rotate(180deg);
+}
+h1#score
+{
+    position: relative;
+    font-size: 2.5rem; 
+    left: 60rem;
+    bottom: 7.5rem;
+    font-family: "Bitcount Grid Single", system-ui;
+}
+h1#highScore
+{
+    position: relative;
+    font-size: 2.5rem; 
+    left: 7.5rem;
+    bottom: 5rem;
+    font-family: "Bitcount Grid Single", system-ui;
+}
+#highScore.slide
+{
+    animation: highScoreSlide 4s;
+    transform: translate(-5rem, 5.5rem);
+}
+#score.slide
+{
+    animation: scoreSlide 4s;
+    transform: translate(-25rem, 3rem);
+}
+div.dino
+{
+    position: absolute;
+    bottom: 0.5rem;
+    width: 4rem;
+    height: 4rem;
+}
+div.dino ion-icon
+{
+    width: 4rem;
+    height: 4rem;
+}
+div.cactuses
+{
+    width: 100%;
+    height: 10rem;
+    overflow: hidden;
+}
+.cactus
+{
+    position: absolute;
+    bottom: 0rem;
+    width: auto;
+    height: 6rem;
+    user-select: none;
+    pointer-events: none;
+    color: aliceblue;
+    /*border: #ff4848 0.1px solid;*/ /*hitbox*/
+}
+div.platform
+{
+    position: relative;
+    width: 100%;
+    height: 2%;
+    background-color: azure;
+    border-radius: 50rem;
+    box-shadow: 0rem 0rem 1rem 0.1rem #4891ff;
+}
+.jump
+{
+    animation: jump 0.75s;
+}
+.destroy
+{
+    animation: destroy 2.5s;
+    transform: translateY(-100rem);
+}
+@keyframes jump
+{
+    0% {transform: translateY(0);}
+    47% {transform: translateY(-10rem);}
+    53% {transform: translateY(-10rem)};
+    100% {transform: translateY(0);}
+}
+@keyframes destroy
+{
+    0% {transform: translateY(0);}
+    10% {transform: translateY(3rem);}
+    20% {transform: translateY(3rem);}
+    100% {transform: translateY(-100rem);}
+}
+@keyframes gameOverSlide
+{
+    0% {transform: translateY(-100rem);}
+    100% {transform: translateY(0);}
+}
+@keyframes scoreSlide
+{
+    0% {transform: translateY(0);}
+    50% {transform: translateY(0);}
+    75% {transform: translate(0, 3rem);}
+    100% {transform: translate(-25rem, 3rem);}
+}
+@keyframes highScoreSlide
+{
+    0% {transform: translateY(0);}
+    50% {transform: translateY(0);}
+    100% {transform: translate(-5rem, 5.5rem);}
+}
+@keyframes colorChange
+{
+    0% {color: #4891ff;}
+    33% {color: #4891ff;}
+    34% {color: #ffd900;}
+    66% {color: #ffd900;}
+    67% {color: #ff7348;}
+    100% {color: #ff7348;}
+}
