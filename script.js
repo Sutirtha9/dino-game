@@ -54,7 +54,7 @@ const gameStart = () =>
     homeScr.style.visibility = 'hidden';
     gameFrame.style.visibility = 'visible';
     paused = false;
-    setTimeout(spawnCactus(), 500);
+    setTimeout(spawnCactus(), 1000);
 }
 
 //jump functionality
@@ -160,4 +160,5 @@ restartBtn.addEventListener('click', () =>
 
     // window.location.href = url.toString();
     window.location.reload();
+
 });
